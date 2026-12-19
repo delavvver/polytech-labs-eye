@@ -1,0 +1,158 @@
+/* POLYTECH LABS / EYE CONTROL — Central Digital Eye (NGC 6543 Aesthetic) */
+
+#eye-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#eye-mount {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: crosshair;
+  transform: translate(0px, -18px) scale(1);
+  transition: transform 0.25s ease;
+}
+
+#eye-svg {
+  display: block;
+  overflow: visible;
+  filter: var(--eye-filter);
+}
+
+/* Crisp readout directly beneath the eye */
+#eye-readout {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  text-align: center;
+}
+
+#eye-state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--line-default);
+  background: var(--bar-bg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-primary);
+}
+
+#eye-coords {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle slow orbital animations — restrained & scientific */
+@keyframes eye-orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eye-orbit-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes eye-pulse-listen {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
+
+@keyframes eye-error-glitch {
+  0%, 92%, 100% { opacity: 1; }
+  94% { opacity: 0.45; }
+  96% { opacity: 0.9; }
+  98% { opacity: 0.3; }
+}
+
+.eye-rot-outer {
+  transform-origin: 200px 200px;
+  animation: eye-orbit-slow calc(90s / var(--eye-speed, 1)) linear infinite;
+}
+
+.eye-rot-mid {
+  transform-origin: 200px 200px;
+  animation: eye-orbit-rev calc(56s / var(--eye-speed, 1)) linear infinite;
+}
+
+/* State-specific visual reactions */
+#eye-mount[data-state="idle"] .eye-rot-outer {
+  animation-duration: calc(120s / var(--eye-speed, 1));
+  opacity: 0.65;
+}
+
+#eye-mount[data-state="active"] .eye-rot-outer {
+  animation-duration: calc(48s / var(--eye-speed, 1));
+  opacity: 0.95;
+}
+
+#eye-mount[data-state="listening"] #eye-listen-ring {
+  transform-origin: 200px 200px;
+  animation: eye-pulse-listen calc(1.9s / var(--eye-speed, 1)) ease-in-out infinite;
+}
+
+#eye-mount[data-state="processing"] .eye-rot-mid {
+  animation-duration: calc(8s / var(--eye-speed, 1));
+}
+
+#eye-mount[data-state="processing"] .eye-rot-outer {
+  animation-duration: calc(14s / var(--eye-speed, 1));
+}
+
+#eye-mount[data-state="error"] #eye-svg {
+  animation: eye-error-glitch 1.8s linear infinite;
+}
+
+#eye-mount[data-state="disconnected"] #eye-svg {
+  opacity: 0.38;
+}
+
+#eye-mount[data-state="disconnected"] .eye-rot-outer,
+#eye-mount[data-state="disconnected"] .eye-rot-mid {
+  animation-play-state: paused;
+}
+
+/* Calibration reticle overlay around the eye */
+#eye-cal-overlay {
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+  border: 1px dashed rgba(255, 255, 255, 0.38);
+  display: none;
+}
+
+#eye-mount.calibrating #eye-cal-overlay {
+  display: block;
+}
+
+#eye-cal-overlay span {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  text-transform: uppercase;
+  background: #050505;
+  padding: 0 4px;
+}

@@ -1,0 +1,24 @@
+{
+  "size": 560,
+  "scale": 1.0,
+  "offsetX": 0,
+  "offsetY": -18,
+  "glowIntensity": 0.45,
+  "detailLevel": 3,
+  "animationSpeed": 1.0,
+  "pupilSpeed": 0.6,
+  "pupilAmplitude": 0.65,
+  "blinkInterval": 4.8,
+  "blinkDuration": 0.16,
+  "reactivity": 0.8,
+  "idleBehavior": true,
+  "calibration": {
+    "calibrated": false,
+    "centerX": 0.0,
+    "centerY": 0.0,
+    "rangeX": 1.0,
+    "rangeY": 1.0,
+    "invertX": false,
+    "invertY": false
+  }
+}

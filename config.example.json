@@ -1,0 +1,36 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000
+  },
+  "camera": {
+    "default_device": 0,
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "ai": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "base_url": ""
+  },
+  "esp32": {
+    "base_url": "",
+    "enabled": false
+  },
+  "eye": {
+    "size": 340,
+    "scale": 1.0,
+    "offsetX": 0,
+    "offsetY": -18,
+    "glowIntensity": 0.45,
+    "detailLevel": 3,
+    "animationSpeed": 1.0,
+    "pupilSpeed": 0.6,
+    "pupilAmplitude": 0.65,
+    "blinkInterval": 4.8,
+    "blinkDuration": 0.16,
+    "reactivity": 0.8,
+    "idleBehavior": true
+  }
+}
